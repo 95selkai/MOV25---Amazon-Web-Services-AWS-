@@ -1,0 +1,19 @@
+JSON
+{
+"AWSTemplateFormatVersion": "2010-09-09",
+"Description": "Novatrix demo VPC",
+"Resources": {
+"DemoVpc": {
+"Type": "AWS::EC2::VPC",
+"Properties": {
+"CidrBlock": "10.99.0.0/16",
+"Tags": [
+{
+"Key": "Name",
+"Value": "novatrix-demo-vpc"
+}
+]
+}
+}
+}
+}
