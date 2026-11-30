@@ -1,7 +1,7 @@
 JSON
 {
 "AWSTemplateFormatVersion": "2010-09-09",
-"Description": "Novatrix demo VPC",
+"Description": "Novatrix infrastructure",
 "Resources": {
 "DemoVpc": {
 "Type": "AWS::EC2::VPC",
@@ -14,6 +14,20 @@ JSON
 }
 ]
 }
+},
+"DemoSubnet": {
+"Type": "AWS::EC2::Subnet",
+"Properties": {
+"VpcId": {
+"Ref": "DemoVpc"
+},
+"CidrBlock": "10.99.1.0/24"
+}
+},
+"DemoBucket": {
+"Type": "AWS::S3::Bucket"
 }
 }
 }
+
+
