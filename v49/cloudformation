@@ -1,0 +1,19 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Nordvik Infrastructure",
+  "Resources": {
+    "NordvikVPC": {
+      "Type": "AWS::EC2::VPC",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "CidrBlock": "10.20.0.0/16",
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "nordvik-vpc"
+          }
+        ]
+      }
+    }
+  }
+}
