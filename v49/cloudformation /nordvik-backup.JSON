@@ -1,0 +1,44 @@
+{
+"AWSTemplateFormatVersion": "2010-09-09",
+"Description": "Nordvik S3 Backup Infrastructure",
+"Resources": {
+"BackupBucket": {
+"Type": "AWS::S3::Bucket",
+"DeletionPolicy": "Retain",
+"Properties": {
+"BucketEncryption": {
+"ServerSideEncryptionConfiguration": [
+{
+"ServerSideEncryptionByDefault": {
+"SSEAlgorithm": "AES256"
+}
+}
+]
+},
+"PublicAccessBlockConfiguration": {
+"BlockPublicAcls": true,
+"BlockPublicPolicy": true,
+"IgnorePublicAcls": true,
+"RestrictPublicBuckets": true
+},
+"LifecycleConfiguration": {
+"Rules": [
+{
+"Id": "BackupRetention30Days",
+"Status": "Enabled",
+"ExpirationInDays": 30
+}
+]
+}
+}
+}
+},
+"Outputs": {
+"BackupBucketName": {
+"Description": "Nordvik backup bucket",
+"Value": {
+"Ref": "BackupBucket"
+}
+}
+}
+}
